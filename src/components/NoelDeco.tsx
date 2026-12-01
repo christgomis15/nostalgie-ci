@@ -34,7 +34,7 @@ function rnd(i: number, k: number) {
   return x - Math.floor(x)
 }
 
-const FLOCONS = Array.from({ length: 42 }, (_, i) => {
+const FLOCONS = Array.from({ length: 48 }, (_, i) => {
   const cristal = i % 5 === 0
   return {
     cristal,
@@ -55,11 +55,10 @@ const BOULES = [
   { couleur: 'vert', fil: 40, x: '26%', taille: 38, delai: -0.7 },
 ]
 
-// Neige + boules suspendues, à placer dans le hero de l'accueil
-export function NoelHeroDeco() {
+// Neige sur toute la hauteur de l'écran, pendant tout le défilement de la page
+export function NoelNeige() {
   return (
-    <div className="noel-hero-deco" aria-hidden>
-      <div className="noel-neige">
+      <div className="noel-neige" aria-hidden>
         {FLOCONS.map((f, i) => (
           <span
             key={i}
@@ -82,7 +81,36 @@ export function NoelHeroDeco() {
           </span>
         ))}
       </div>
+  )
+}
 
+// Bonnet de Père Noël posé sur le « E » du grand logo NOSTALGIE
+export function NoelBonnet() {
+  return (
+    <svg className="noel-bonnet" viewBox="0 0 120 100" aria-hidden>
+      <defs>
+        <linearGradient id="nb-bonnet" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#E8324C" />
+          <stop offset="0.6" stopColor="#C8102E" />
+          <stop offset="1" stopColor="#7A0A1C" />
+        </linearGradient>
+        <linearGradient id="nb-fourrure" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FFFFFF" />
+          <stop offset="1" stopColor="#D9D2C4" />
+        </linearGradient>
+      </defs>
+      <path d="M16 80C20 44 48 14 90 14c12 0 20 6 20 18-12-4-24 4-27 18-2 10-2 20-1 30Z" fill="url(#nb-bonnet)" />
+      <path d="M50 80c2-26 14-46 40-54 8-3 15 0 20 6-12-4-24 4-27 18-2 10-2 20-1 30Z" fill="#000" opacity="0.18" />
+      <rect x="8" y="70" width="84" height="22" rx="11" fill="url(#nb-fourrure)" />
+      <circle cx="108" cy="36" r="11" fill="url(#nb-fourrure)" />
+    </svg>
+  )
+}
+
+// Lueurs et boules suspendues, à placer dans le hero de l'accueil
+export function NoelHeroDeco() {
+  return (
+    <div className="noel-hero-deco" aria-hidden>
       <div className="noel-boules">
         {BOULES.map(b => (
           <div
