@@ -3849,7 +3849,7 @@ textarea { resize: vertical; min-height: 100px; }
   --noel-rouge-s: #8C0D22;
   --noel-vert: #1C7A45;
 }
-.noel-msg, .noel-footer, .noel-hero-deco, .noel-neige, .noel-bonnet { display: none; }
+.noel-msg, .noel-footer, .noel-hero-deco, .noel-neige { display: none; }
 
 /* Guirlande lumineuse sous le menu (fil + ampoules, et deux halos qui
    scintillent en alternance) */
@@ -3986,17 +3986,3 @@ html.noel .noel-footer {
   html.noel .header-inner::after { animation: none; }
 }
 
-/* Bonnet sur le « E » du grand logo NOSTALGIE (positions en % de
-   logo-nostalgie.png, 732×306 : coin haut droit du E vers x=721, y=36) */
-.h2-logo-wrap { position: relative; align-self: flex-start; width: 100%; max-width: 560px; }
-html.noel .noel-bonnet {
-  display: block;
-  position: absolute;
-  width: 12.4%;
-  left: 92.5%;
-  top: 0;
-  transform: none;
-  transform-origin: 42% 92%;
-  pointer-events: none;
-  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
-}
