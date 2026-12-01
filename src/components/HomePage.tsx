@@ -18,6 +18,7 @@ import EventIntro from '@/components/EventIntro'
 import NefHero from '@/components/NefHero'
 import { isNefActive } from '@/data/nostalgie-en-folie'
 import { slugify } from '@/lib/slugify'
+import { NoelHeroDeco, NoelMessage } from '@/components/NoelDeco'
 
 const MEDALS = ['🥇', '🥈', '🥉']
 
@@ -61,6 +62,7 @@ export default function HomePage() {
       <section className="h2-hero">
         <div className="h2-hero-bg" style={{ backgroundImage: "url('/img/hero-bg.jpg')" }} />
         <div className="h2-hero-grad" />
+        <NoelHeroDeco />
 
         <div className="h2-freq-coverage">
           {[
@@ -84,6 +86,7 @@ export default function HomePage() {
         </div>
 
         <div className="h2-hero-left">
+          <NoelMessage variante="court" />
           <h1 className="h2-eyebrow">Nostalgie CI — Radio 101.1 FM Sérieusement Décalée</h1>
           <img src="/img/logo-nostalgie.png" alt="Nostalgie — Sérieusement Décalée" className="h2-logo-img" />
           <div className="h2-villes-wrap">

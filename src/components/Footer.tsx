@@ -1,8 +1,10 @@
 import Link from 'next/link'
+import { NoelMessage } from '@/components/NoelDeco'
 
 export default function Footer() {
   return (
     <footer className="site-footer">
+      <NoelMessage variante="long" />
       <div className="site-footer-inner">
         <div>
           <div className="site-footer-brand">NOSTALGIE CI</div>

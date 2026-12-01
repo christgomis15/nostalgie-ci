@@ -10,6 +10,7 @@ import PWAInstallBanner from '@/components/PWAInstallBanner'
 import PWASplash from '@/components/PWASplash'
 import AudienceSignupModal from '@/components/AudienceSignupModal'
 import { Analytics } from '@vercel/analytics/next'
+import { NOEL_HEAD_SCRIPT } from '@/data/noel'
 
 const SITE_URL = 'https://www.nostalgie.ci'
 const SITE_TITLE = 'Nostalgie CI — 101.1 FM · Sérieusement Décalée'
@@ -71,8 +72,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <head>
+        {/* Habillage de Noël : classe `noel` sur <html> pendant la période */}
+        <script dangerouslySetInnerHTML={{ __html: NOEL_HEAD_SCRIPT }} />
         <link
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Oswald:wght@600;700&display=swap"
           rel="stylesheet"

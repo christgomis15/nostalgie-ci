@@ -3839,3 +3839,156 @@ textarea { resize: vertical; min-height: 100px; }
 .nef-accred-t span { font-size: 12px; opacity: .85; }
 .nef-accred-go { color: var(--or); font-size: 18px; transition: transform .2s; }
 .nef-accred:hover .nef-accred-go { transform: translateX(4px); }
+
+/* ══════════════════════════════════════════════
+   HABILLAGE NOËL / FÊTES (classe `noel` sur <html>)
+   Config et dates : src/data/noel.ts · éléments : NoelDeco.tsx
+══════════════════════════════════════════════ */
+:root {
+  --noel-rouge: #C8102E;
+  --noel-rouge-s: #8C0D22;
+  --noel-vert: #1C7A45;
+}
+.noel-msg, .noel-footer, .noel-hero-deco { display: none; }
+
+/* Guirlande lumineuse sous le menu (fil + ampoules, et deux halos qui
+   scintillent en alternance) */
+html.noel .site-header::after,
+html.noel .header-inner::before,
+html.noel .header-inner::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -14px;
+  height: 22px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 132px 22px;
+}
+html.noel .site-header::after {
+  z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='22'%3E%3Cpath d='M0 3Q33 13 66 3T132 3' fill='none' stroke='%232F5A3A' stroke-width='1.4'/%3E%3Cg%3E%3Crect x='14.2' y='5.4' width='3.6' height='3' rx='.8' fill='%23A07830'/%3E%3Cellipse cx='16' cy='13' rx='3.3' ry='4.8' fill='%23E8213F'/%3E%3Crect x='48.2' y='5.4' width='3.6' height='3' rx='.8' fill='%23A07830'/%3E%3Cellipse cx='50' cy='13' rx='3.3' ry='4.8' fill='%23F2C94C'/%3E%3Crect x='80.2' y='5.4' width='3.6' height='3' rx='.8' fill='%23A07830'/%3E%3Cellipse cx='82' cy='13' rx='3.3' ry='4.8' fill='%2334C26E'/%3E%3Crect x='114.2' y='5.4' width='3.6' height='3' rx='.8' fill='%23A07830'/%3E%3Cellipse cx='116' cy='13' rx='3.3' ry='4.8' fill='%23FFF4D6'/%3E%3C/g%3E%3C/svg%3E");
+}
+html.noel .header-inner::before {
+  z-index: 1;
+  background-image:
+    radial-gradient(circle at 16px 13px, rgba(232,33,63,0.85), rgba(232,33,63,0) 10px),
+    radial-gradient(circle at 82px 13px, rgba(52,194,110,0.8), rgba(52,194,110,0) 10px);
+  animation: noel-scintille 1.8s ease-in-out infinite alternate;
+}
+html.noel .header-inner::after {
+  z-index: 1;
+  background-image:
+    radial-gradient(circle at 50px 13px, rgba(242,201,76,0.9), rgba(242,201,76,0) 10px),
+    radial-gradient(circle at 116px 13px, rgba(255,244,214,0.8), rgba(255,244,214,0) 10px);
+  animation: noel-scintille 1.8s ease-in-out -0.9s infinite alternate;
+}
+@keyframes noel-scintille { from { opacity: 0.15; } to { opacity: 1; } }
+
+/* Bonnet sur le logo du menu */
+html.noel .logo-text { position: relative; }
+html.noel .logo-text::before {
+  content: '';
+  position: absolute;
+  top: -12px; left: -11px;
+  width: 24px; height: 22px;
+  transform: rotate(-22deg);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M3 17C5 9 11 2.5 19.5 4.2c-2.6 3-3.3 7.2-2.6 12.8Z' fill='%23C8102E'/%3E%3Cpath d='M9 16.5C10 10 13.5 6 19.5 4.2c-2.6 3-3.3 7.2-2.6 12.3Z' fill='%238C0D22' opacity='.55'/%3E%3Crect x='1' y='15' width='18.5' height='5.4' rx='2.7' fill='%23F5F0E8'/%3E%3Ccircle cx='20.3' cy='4.4' r='3' fill='%23F5F0E8'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Message de fêtes dans le hero */
+html.noel .noel-msg {
+  display: inline-flex; align-items: center; gap: 10px;
+  align-self: flex-start;
+  margin-bottom: 18px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--noel-rouge), var(--noel-rouge-s));
+  border: 1px solid rgba(212,168,67,0.6);
+  box-shadow: 0 6px 24px rgba(200,16,46,0.3);
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-weight: 700;
+  font-size: clamp(16px, 1.8vw, 20px);
+  color: var(--blanc);
+}
+.noel-etoile { width: 13px; height: 13px; fill: var(--or); flex-shrink: 0; }
+
+/* Neige, lueurs et boules dans le hero */
+html.noel .noel-hero-deco {
+  display: block;
+  position: absolute; inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 45% at 0% 100%, rgba(200,16,46,0.20), transparent 70%),
+    radial-gradient(ellipse 35% 40% at 100% 0%, rgba(28,122,69,0.16), transparent 70%);
+}
+.noel-neige { position: absolute; inset: 0; }
+.noel-flocon {
+  position: absolute; top: -24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255,255,255,0.6);
+  animation-name: noel-chute;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.noel-flocon.noel-or { background: var(--or); box-shadow: 0 0 6px rgba(212,168,67,0.7); }
+.noel-flocon.noel-cristal { background: none; box-shadow: none; border-radius: 0; }
+.noel-cristal svg {
+  width: 100%; height: 100%; display: block;
+  fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round;
+}
+.noel-cristal.noel-or svg { stroke: var(--or); }
+@keyframes noel-chute {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to   { transform: translate(var(--derive, 0px), calc(100vh + 40px)) rotate(220deg); }
+}
+
+.noel-boules { position: absolute; top: 0; left: 0; right: 0; }
+.noel-boule {
+  position: absolute; top: 0;
+  display: flex; flex-direction: column; align-items: center;
+  transform-origin: top center;
+  animation: noel-balance 3.6s ease-in-out infinite alternate;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,0.55));
+}
+.noel-boule svg { margin-top: -2px; display: block; }
+.noel-fil { display: block; width: 1px; background: linear-gradient(rgba(212,168,67,0.2), rgba(212,168,67,0.9)); }
+.noel-boule-rouge { --b-clair: #FF6B7E; --b-coul: #C8102E; --b-fonce: #4F0410; }
+.noel-boule-or    { --b-clair: #FFF0B8; --b-coul: #D4A843; --b-fonce: #5E4210; }
+.noel-boule-vert  { --b-clair: #63D394; --b-coul: #1C7A45; --b-fonce: #08301A; }
+@keyframes noel-balance { from { rotate: -4deg; } to { rotate: 4deg; } }
+
+/* Message du pied de page */
+html.noel .noel-footer {
+  display: block;
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--g3);
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--or);
+}
+
+@media (max-width: 900px) {
+  .noel-boule { scale: 0.75; }
+  .noel-boule-vert { display: none; }
+  .noel-boule-or { right: 30% !important; }
+  .noel-fil { max-height: 28px; }
+}
+@media (max-width: 768px) {
+  html.noel .logo-text::before { top: -11px; left: -10px; width: 21px; height: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noel-neige { display: none; }
+  .noel-boule,
+  html.noel .header-inner::before,
+  html.noel .header-inner::after { animation: none; }
+}
