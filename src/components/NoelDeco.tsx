@@ -87,22 +87,46 @@ export function NoelNeige() {
 // Bonnet de Père Noël posé sur le « E » du grand logo NOSTALGIE
 export function NoelBonnet() {
   return (
-    <svg className="noel-bonnet" viewBox="0 0 120 100" aria-hidden>
+    // Bonnet « enfilé » sur le haut du I et du E : bord en fourrure qui
+    // recouvre le haut des lettres, pointe qui retombe à droite, pompon
+    // qui pend à l'extérieur du E (modèle fourni par Christian)
+    <svg className="noel-bonnet" viewBox="0 0 150 160" aria-hidden>
       <defs>
-        <linearGradient id="nb-bonnet" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#E8324C" />
-          <stop offset="0.6" stopColor="#C8102E" />
+        <linearGradient id="nb-bonnet" x1="0.1" y1="0" x2="0.9" y2="1">
+          <stop offset="0" stopColor="#F0435A" />
+          <stop offset="0.5" stopColor="#D0142F" />
           <stop offset="1" stopColor="#7A0A1C" />
         </linearGradient>
-        <linearGradient id="nb-fourrure" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="1" stopColor="#D9D2C4" />
+        <linearGradient id="nb-pointe" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#B80F28" />
+          <stop offset="1" stopColor="#5E0612" />
         </linearGradient>
+        <radialGradient id="nb-fourrure" cx="40%" cy="30%" r="80%">
+          <stop offset="0" stopColor="#FFFFFF" />
+          <stop offset="0.7" stopColor="#F1ECE2" />
+          <stop offset="1" stopColor="#C9C1B2" />
+        </radialGradient>
       </defs>
-      <path d="M16 80C20 44 48 14 90 14c12 0 20 6 20 18-12-4-24 4-27 18-2 10-2 20-1 30Z" fill="url(#nb-bonnet)" />
-      <path d="M50 80c2-26 14-46 40-54 8-3 15 0 20 6-12-4-24 4-27 18-2 10-2 20-1 30Z" fill="#000" opacity="0.18" />
-      <rect x="8" y="70" width="84" height="22" rx="11" fill="url(#nb-fourrure)" />
-      <circle cx="108" cy="36" r="11" fill="url(#nb-fourrure)" />
+      {/* pointe qui retombe vers le pompon */}
+      <path d="M96 30c26 2 40 26 38 62-1 14-3 26-6 34l-10-2c3-14 4-30 1-44-3-14-10-24-23-28Z" fill="url(#nb-pointe)" />
+      {/* corps du bonnet */}
+      <path d="M10 76C14 42 44 14 84 12c24-1 42 10 48 30-10-8-24-8-32 0-6 6-6 18-2 36Z" fill="url(#nb-bonnet)" />
+      <path d="M60 74c4-26 18-46 40-52 12-3 24 0 32 20-10-8-24-8-32 0-6 6-6 18-2 32Z" fill="#000" opacity="0.15" />
+      <path d="M26 58c8-18 26-34 50-38" stroke="#fff" strokeOpacity="0.22" strokeWidth="5" strokeLinecap="round" fill="none" />
+      {/* bord en fourrure, légèrement incliné */}
+      <g transform="rotate(7 68 82)">
+        <rect x="2" y="66" width="132" height="32" rx="16" fill="url(#nb-fourrure)" />
+        <g fill="#fff" opacity="0.5">
+          <circle cx="16" cy="72" r="5" /><circle cx="38" cy="70" r="5.5" /><circle cx="62" cy="70" r="5" />
+          <circle cx="86" cy="70" r="5.5" /><circle cx="110" cy="71" r="5" />
+        </g>
+        <g fill="#BDB4A4" opacity="0.3">
+          <circle cx="26" cy="92" r="4" /><circle cx="52" cy="93" r="4.5" /><circle cx="78" cy="93" r="4" /><circle cx="104" cy="92" r="4.5" />
+        </g>
+      </g>
+      {/* pompon */}
+      <circle cx="126" cy="134" r="16" fill="url(#nb-fourrure)" />
+      <circle cx="120" cy="128" r="5" fill="#fff" opacity="0.9" />
     </svg>
   )
 }
