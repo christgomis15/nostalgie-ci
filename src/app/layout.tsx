@@ -5,6 +5,7 @@ import Footer from '@/components/Footer'
 import WebradioTicker from '@/components/WebradioTicker'
 import WeatherAlertBanner from '@/components/WeatherAlertBanner'
 import PlayerBar from '@/components/PlayerBar'
+import EcouteTracker from '@/components/EcouteTracker'
 import PWARegister from '@/components/PWARegister'
 import PWAInstallBanner from '@/components/PWAInstallBanner'
 import PWASplash from '@/components/PWASplash'
@@ -102,6 +103,7 @@ export default function RootLayout({
 
         {/* Player bar — fixe en bas, persiste sur toutes les pages */}
         <PlayerBar />
+        <EcouteTracker />
         <PWASplash />
         <PWAInstallBanner />
         <PWARegister />

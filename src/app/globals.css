@@ -3986,3 +3986,51 @@ html.noel .noel-footer {
   html.noel .header-inner::after { animation: none; }
 }
 
+
+/* ══════════════════════════════════════════════
+   ADMIN — ÉCOUTES DU DIRECT (/admin/ecoutes)
+══════════════════════════════════════════════ */
+.ec-live {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 18px 22px;
+  background: var(--g2); border: 1px solid rgba(212,168,67,0.35); border-radius: 14px;
+  padding: 22px 26px; margin-bottom: 36px;
+}
+.ec-live-dot {
+  width: 14px; height: 14px; border-radius: 50%; background: #E8213F; flex-shrink: 0;
+  box-shadow: 0 0 0 0 rgba(232,33,63,0.6); animation: ec-pulse 1.8s infinite;
+}
+@keyframes ec-pulse { 70% { box-shadow: 0 0 0 12px rgba(232,33,63,0); } 100% { box-shadow: 0 0 0 0 rgba(232,33,63,0); } }
+.ec-live-n { font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 900; color: var(--or); line-height: 1; }
+.ec-live-l { font-size: 15px; color: var(--blanc); margin-top: 4px; }
+.ec-maj { margin-left: auto; font-size: 12px; color: rgba(245,240,232,0.4); }
+.ec-titre { font-size: 20px; color: var(--blanc); margin: 0 0 14px; }
+.ec-cartes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.ec-carte { background: var(--g2); border: 1px solid var(--g3); border-radius: 12px; padding: 18px; }
+.ec-v { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--or); }
+.ec-l { font-size: 12.5px; color: rgba(245,240,232,0.55); margin-top: 4px; line-height: 1.4; }
+.ec-graph {
+  display: grid; grid-template-columns: repeat(24, 1fr); gap: 4px; align-items: end;
+  height: 180px; background: var(--g2); border: 1px solid var(--g3); border-radius: 12px;
+  padding: 14px 14px 8px; margin-bottom: 40px;
+}
+.ec-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.ec-barre { width: 100%; max-width: 26px; min-height: 2px; background: var(--or); border-radius: 4px 4px 0 0; }
+.ec-futur .ec-barre { background: var(--g3); }
+.ec-barre-n { font-size: 10px; color: rgba(245,240,232,0.6); margin-bottom: 3px; }
+.ec-h { font-size: 10px; color: rgba(245,240,232,0.4); height: 14px; margin-top: 4px; }
+.ec-table-wrap { overflow-x: auto; border: 1px solid var(--g3); border-radius: 12px; }
+.ec-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.ec-table th { text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: rgba(245,240,232,0.45); background: var(--g1); padding: 12px 14px; white-space: nowrap; }
+.ec-table td { padding: 10px 14px; border-top: 1px solid var(--g3); color: rgba(245,240,232,0.85); white-space: nowrap; }
+.ec-table td strong { color: var(--or); }
+.ec-note { font-size: 12.5px; color: rgba(245,240,232,0.45); margin-top: 16px; line-height: 1.5; }
+.ec-vide { background: var(--g2); border: 1px solid var(--g3); border-radius: 12px; padding: 22px 24px; max-width: 720px; }
+.ec-vide h3 { color: var(--or); font-size: 18px; margin-bottom: 8px; }
+.ec-vide p { font-size: 14px; color: rgba(245,240,232,0.7); line-height: 1.6; }
+.ec-vide strong { color: var(--blanc); }
+@media (max-width: 800px) {
+  .ec-cartes { grid-template-columns: repeat(2, 1fr); }
+  .ec-maj { margin-left: 0; width: 100%; }
+  .ec-graph { gap: 2px; padding: 10px 8px 6px; }
+  .ec-barre-n { display: none; }
+}
