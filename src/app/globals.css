@@ -4034,3 +4034,18 @@ html.noel .noel-footer {
   .ec-graph { gap: 2px; padding: 10px 8px 6px; }
   .ec-barre-n { display: none; }
 }
+
+/* ===== Admin : comptes du back-office ===== */
+.cpt-note { font-size: 13.5px; line-height: 1.6; color: rgba(245,240,232,0.65); margin: 18px 0; }
+.cpt-titre { font-family: 'Playfair Display', serif; font-size: 18px; margin: 32px 0 14px; color: var(--blanc); }
+.cpt-info { background: rgba(212,168,67,0.1); border: 1px solid rgba(212,168,67,0.45); border-radius: 10px; padding: 16px 18px; margin: 18px 0; font-size: 14px; line-height: 1.6; }
+.cpt-ids { font-family: ui-monospace, Consolas, monospace; font-size: 15px; margin: 8px 0; }
+.cpt-liste { display: flex; flex-direction: column; gap: 10px; }
+.cpt-ligne { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--g2); border: 1px solid var(--g3); border-radius: 10px; padding: 14px 16px; }
+.cpt-id { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--or); margin-left: 6px; }
+.cpt-etat { font-size: 12.5px; color: rgba(245,240,232,0.5); margin-top: 4px; }
+.cpt-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cpt-actions .btn { padding: 8px 14px; font-size: 12.5px; }
+.cpt-suppr:hover { border-color: #ff6b6b; color: #ff6b6b; }
+.admin-moi { font-size: 13px; color: rgba(245,240,232,0.55); }
+.admin-moi a { color: var(--or); }

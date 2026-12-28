@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
@@ -19,6 +20,11 @@ const SECTIONS = [
 
 export default function AdminHome() {
   const router = useRouter()
+  const [moi, setMoi] = useState<{ nom: string; principal: boolean } | null>(null)
+
+  useEffect(() => {
+    fetch('/api/admin/moi').then(r => r.ok ? r.json() : null).then(setMoi).catch(() => {})
+  }, [])
 
   async function logout() {
     await fetch('/api/admin/logout', { method: 'POST' })
@@ -33,11 +39,18 @@ export default function AdminHome() {
           <p className="section-label">Administration</p>
           <h1 className="section-title">Nostalgie CI</h1>
         </div>
-        <button className="btn btn-outline" onClick={logout}>Se déconnecter</button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+          {moi && (
+            <span className="admin-moi">
+              Connecté : <strong>{moi.nom}</strong> · <Link href="/admin/mot-de-passe">Mon mot de passe</Link>
+            </span>
+          )}
+          <button className="btn btn-outline" onClick={logout}>Se déconnecter</button>
+        </div>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 16, marginTop: 32 }}>
-        {SECTIONS.map(s => (
+        {[...SECTIONS, ...(moi?.principal ? [{ href: '/admin/comptes', label: 'Comptes', desc: 'Créer les accès au back-office (ex. Alassane), redonner un mot de passe provisoire ou supprimer un accès' }] : [])].map(s => (
           <Link key={s.href} href={s.href} className="admin-card">
             <h3>{s.label}</h3>
             <p>{s.desc}</p>

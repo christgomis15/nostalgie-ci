@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 
 export default function AdminLogin() {
   const router = useRouter()
+  const [identifiant, setIdentifiant] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -17,13 +18,14 @@ export default function AdminLogin() {
       const res = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ identifiant, password }),
       })
       if (!res.ok) {
         const data = await res.json().catch(() => ({}))
         throw new Error(data.error || 'Erreur de connexion')
       }
-      router.push('/admin')
+      const data = await res.json().catch(() => ({}))
+      router.push(data.doitChanger ? '/admin/mot-de-passe' : '/admin')
       router.refresh()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erreur de connexion')
@@ -38,12 +40,24 @@ export default function AdminLogin() {
       <h1 className="section-title">Administration</h1>
       <form onSubmit={submit} style={{ marginTop: 24 }}>
         <div className="form-group">
+          <label>Identifiant</label>
+          <input
+            type="text"
+            value={identifiant}
+            onChange={e => setIdentifiant(e.target.value)}
+            autoComplete="username"
+            autoCapitalize="none"
+            autoFocus
+            required
+          />
+        </div>
+        <div className="form-group">
           <label>Mot de passe</label>
           <input
             type="password"
             value={password}
             onChange={e => setPassword(e.target.value)}
-            autoFocus
+            autoComplete="current-password"
             required
           />
         </div>
