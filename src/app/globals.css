@@ -4072,3 +4072,9 @@ html.noel .noel-footer {
   .vi-grille { grid-template-columns: 1fr; }
   .vi-graph .ec-barre-n { display: none; }
 }
+
+/* Admin Live : état du live */
+.live-etat { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; padding: 12px 14px; border-radius: 8px; background: var(--g1); border: 1px solid var(--g3); color: rgba(245,240,232,0.6); margin-bottom: 18px; }
+.live-etat-dot { width: 10px; height: 10px; border-radius: 50%; background: #555; flex-shrink: 0; }
+.live-etat.on { color: var(--blanc); border-color: rgba(232,33,63,0.5); background: rgba(232,33,63,0.08); }
+.live-etat.on .live-etat-dot { background: #E8213F; box-shadow: 0 0 0 4px rgba(232,33,63,0.25); }

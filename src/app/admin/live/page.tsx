@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 
 function extractVideoId(input: string): string {
@@ -9,6 +9,16 @@ function extractVideoId(input: string): string {
   if (/^https?:\/\/([a-z0-9-]+\.)?(facebook\.com|fb\.watch)\//i.test(trimmed)) return trimmed
   const match = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/)
   return match ? match[1] : trimmed
+}
+
+// Repère les erreurs fréquentes : clé de diffusion, adresse du serveur,
+// lien du studio Live Producer (ce ne sont pas des liens de vidéo).
+function lienInvalide(v: string): string | null {
+  if (/^rtmps?:/i.test(v)) return "Ceci est l'adresse du serveur de diffusion, pas le lien de la vidéo. Copiez le lien de la vidéo en direct publiée sur la page Facebook."
+  if (/^FB-\d/i.test(v)) return "Ceci est la CLÉ DE DIFFUSION (secrète), pas le lien de la vidéo. Ne la partagez pas. Copiez le lien de la vidéo en direct publiée sur la page Facebook."
+  if (/facebook\.com\/live\/producer/i.test(v)) return "Ceci est le lien du studio de diffusion (réservé aux administrateurs). Copiez le lien de la vidéo en direct publiée sur la page Facebook."
+  if (!/^https?:\/\//i.test(v) && !/^[a-zA-Z0-9_-]{11}$/.test(v)) return "Lien non reconnu. Collez le lien complet de la vidéo (https://…)."
+  return null
 }
 
 export default function AdminLive() {
@@ -35,22 +45,26 @@ export default function AdminLive() {
       .finally(() => setLoading(false))
   }, [])
 
-  async function submit(e: FormEvent) {
-    e.preventDefault()
-    setStatus('saving')
+  async function enregistrer(actif: boolean) {
     setMsg('')
+    const videoId = extractVideoId(videoIdInput)
+    if (actif) {
+      const pb = lienInvalide(videoId)
+      if (pb) { setStatus('error'); setMsg(pb); return }
+    }
+    setStatus('saving')
     try {
-      const videoId = extractVideoId(videoIdInput)
       const res = await fetch('/api/admin/live', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ isLive, videoId, title, description }),
+        body: JSON.stringify({ isLive: actif, videoId, title, description }),
       })
       const data = await res.json()
       if (!res.ok || data?.success === false) throw new Error(data?.error || 'Erreur')
       setVideoIdInput(videoId)
+      setIsLive(actif)
       setStatus('ok')
-      setMsg(isLive ? 'Live activé. Il apparaîtra sur le site sous une minute.' : 'Live désactivé.')
+      setMsg(actif ? 'Live activé : il apparaît sur www.nostalgie.ci/live dans une minute environ.' : 'Live arrêté : la page /live affiche « Pas de live en ce moment ».')
     } catch (err) {
       setStatus('error')
       setMsg(err instanceof Error ? err.message : 'Erreur lors de la mise à jour')
@@ -72,11 +86,11 @@ export default function AdminLive() {
       {loading ? (
         <p className="admin-empty">Chargement…</p>
       ) : (
-        <form onSubmit={submit} className="admin-panel" style={{ position: 'static', maxWidth: 560 }}>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
-            <input type="checkbox" checked={isLive} onChange={e => setIsLive(e.target.checked)} />
-            <span style={{ fontWeight: 700 }}>{isLive ? 'Live actif' : 'Pas de live en ce moment'}</span>
-          </label>
+        <form onSubmit={e => { e.preventDefault(); enregistrer(true) }} className="admin-panel" style={{ position: 'static', maxWidth: 560 }}>
+          <div className={`live-etat ${isLive ? 'on' : ''}`}>
+            <span className="live-etat-dot" aria-hidden />
+            {isLive ? 'Live EN COURS sur le site' : 'Pas de live sur le site en ce moment'}
+          </div>
 
           <div className="form-group">
             <label>Lien de la vidéo en direct (Facebook ou YouTube)</label>
@@ -85,10 +99,10 @@ export default function AdminLive() {
               placeholder="https://www.facebook.com/nostalgiecotedivoire/videos/…"
               value={videoIdInput}
               onChange={e => setVideoIdInput(e.target.value)}
-              required={isLive}
+              required
             />
             <p style={{ fontSize: 12.5, opacity: 0.6, marginTop: 6, lineHeight: 1.5 }}>
-              Facebook : sur le direct, cliquez sur « … » puis « Copier le lien ». La vidéo doit être <strong>publique</strong>.
+              Facebook : une fois le direct lancé, ouvrez la vidéo sur la page Facebook de Nostalgie et copiez l'adresse dans la barre du navigateur (elle ressemble à facebook.com/nostalgiecotedivoire/videos/123…). La vidéo doit être <strong>publique</strong>. Ne collez jamais la clé de diffusion (FB-…) ni l'adresse rtmps://.
             </p>
           </div>
           <div className="form-group">
@@ -103,8 +117,13 @@ export default function AdminLive() {
           {msg && <p className={`admin-msg ${status === 'error' ? 'err' : 'ok'}`}>{msg}</p>}
 
           <button type="submit" className="btn btn-or" disabled={status === 'saving'} style={{ width: '100%', marginTop: 6 }}>
-            {status === 'saving' ? 'Enregistrement…' : isLive ? 'Activer le live' : 'Enregistrer (live désactivé)'}
+            {status === 'saving' ? 'Enregistrement…' : isLive ? 'Mettre à jour le live' : 'Démarrer le live sur le site'}
           </button>
+          {isLive && (
+            <button type="button" className="btn btn-outline" disabled={status === 'saving'} onClick={() => enregistrer(false)} style={{ width: '100%', marginTop: 10 }}>
+              Arrêter le live
+            </button>
+          )}
         </form>
       )}
     </section>
