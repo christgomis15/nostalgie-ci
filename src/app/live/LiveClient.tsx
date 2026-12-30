@@ -3,8 +3,17 @@
 import Link from 'next/link'
 import { useLiveConfig } from '@/hooks/useLiveConfig'
 
+const FACEBOOK_PAGE = 'https://www.facebook.com/nostalgiecotedivoire'
+
+// Le champ « videoId » contient soit un ID YouTube, soit le lien complet
+// d'une vidéo en direct Facebook (page Nostalgie, vidéo publique).
+export function estFacebook(v: string) {
+  return /^https?:\/\/([a-z0-9-]+\.)?(facebook\.com|fb\.watch)\//i.test(v.trim())
+}
+
 export default function LiveClient() {
   const { isLive, videoId, title, description } = useLiveConfig()
+  const facebook = estFacebook(videoId)
 
   return (
     <div className="page-section">
@@ -22,7 +31,23 @@ export default function LiveClient() {
         {description && <p className="live-desc">{description}</p>}
       </div>
 
-      {isLive && videoId ? (
+      {isLive && videoId && facebook ? (
+        /* ── Player Facebook (les commentaires se font sur Facebook) ── */
+        <div className="live-fb">
+          <div className="live-player-wrap">
+            <iframe
+              className="live-player"
+              src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(videoId.trim())}&show_text=false&autoplay=true&width=1280`}
+              title={title}
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+          <a href={videoId.trim()} target="_blank" rel="noopener noreferrer" className="btn btn-or live-fb-btn">
+            Réagir et commenter sur Facebook
+          </a>
+        </div>
+      ) : isLive && videoId ? (
         /* ── Player + Chat ── */
         <div className="live-layout">
           <div className="live-player-wrap">
@@ -50,16 +75,19 @@ export default function LiveClient() {
           <div className="live-offline-icon">📡</div>
           <h2 className="live-offline-title">Pas de live en ce moment</h2>
           <p className="live-offline-sub">
-            Suivez notre chaîne YouTube pour être notifié dès que nous démarrons un live.
+            Suivez notre page Facebook pour être notifié dès que nous démarrons un live.
           </p>
           <div className="live-offline-actions">
+            <a href={FACEBOOK_PAGE} target="_blank" rel="noopener noreferrer" className="btn btn-or">
+              Voir notre page Facebook
+            </a>
             <a
               href="https://www.youtube.com/@nostalgiecotedivoire8471"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-or"
+              className="btn btn-outline"
             >
-              ▶ Voir notre chaîne YouTube
+              Notre chaîne YouTube
             </a>
             <Link href="/" className="btn btn-outline">
               Retour à l&apos;accueil

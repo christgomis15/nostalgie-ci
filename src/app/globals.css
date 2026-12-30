@@ -4049,3 +4049,7 @@ html.noel .noel-footer {
 .cpt-suppr:hover { border-color: #ff6b6b; color: #ff6b6b; }
 .admin-moi { font-size: 13px; color: rgba(245,240,232,0.55); }
 .admin-moi a { color: var(--or); }
+
+/* Live Facebook : lecteur pleine largeur + bouton commentaires */
+.live-fb { max-width: 960px; margin: 0 auto; }
+.live-fb-btn { display: inline-block; margin-top: 14px; }

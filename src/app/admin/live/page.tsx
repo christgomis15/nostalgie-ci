@@ -5,6 +5,8 @@ import Link from 'next/link'
 
 function extractVideoId(input: string): string {
   const trimmed = input.trim()
+  // Lien Facebook : on garde le lien complet
+  if (/^https?:\/\/([a-z0-9-]+\.)?(facebook\.com|fb\.watch)\//i.test(trimmed)) return trimmed
   const match = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/)
   return match ? match[1] : trimmed
 }
@@ -64,7 +66,7 @@ export default function AdminLive() {
         </div>
       </div>
       <p className="sub" style={{ marginBottom: 20 }}>
-        Active le live quand ta diffusion YouTube démarre, désactive-le quand elle se termine.
+        Active le live quand ta diffusion Facebook (ou YouTube) démarre, désactive-le quand elle se termine.
       </p>
 
       {loading ? (
@@ -77,14 +79,17 @@ export default function AdminLive() {
           </label>
 
           <div className="form-group">
-            <label>Lien ou ID de la vidéo YouTube</label>
+            <label>Lien de la vidéo en direct (Facebook ou YouTube)</label>
             <input
               type="text"
-              placeholder="https://youtube.com/watch?v=… ou juste l'ID"
+              placeholder="https://www.facebook.com/nostalgiecotedivoire/videos/…"
               value={videoIdInput}
               onChange={e => setVideoIdInput(e.target.value)}
               required={isLive}
             />
+            <p style={{ fontSize: 12.5, opacity: 0.6, marginTop: 6, lineHeight: 1.5 }}>
+              Facebook : sur le direct, cliquez sur « … » puis « Copier le lien ». La vidéo doit être <strong>publique</strong>.
+            </p>
           </div>
           <div className="form-group">
             <label>Titre affiché</label>
