@@ -11,6 +11,15 @@ export function estFacebook(v: string) {
   return /^https?:\/\/([a-z0-9-]+\.)?(facebook\.com|fb\.watch)\//i.test(v.trim())
 }
 
+// Le lecteur Facebook veut l'adresse « propre » de la vidéo. On retrouve
+// son numéro quelle que soit la forme du lien copié (watch/live/?v=…,
+// watch/?v=…, /videos/…, web.facebook.com, m.facebook.com…).
+export function lienFacebook(v: string) {
+  const t = v.trim()
+  const id = t.match(/[?&]v=(\d{6,})/)?.[1] || t.match(/\/videos\/(?:[^/?#]+\/)?(\d{6,})/)?.[1]
+  return id ? `https://www.facebook.com/nostalgiecotedivoire/videos/${id}/` : t
+}
+
 export default function LiveClient() {
   const { isLive, videoId, title, description } = useLiveConfig()
   const facebook = estFacebook(videoId)
@@ -37,13 +46,13 @@ export default function LiveClient() {
           <div className="live-player-wrap">
             <iframe
               className="live-player"
-              src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(videoId.trim())}&show_text=false&autoplay=true&width=1280`}
+              src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(lienFacebook(videoId))}&show_text=false&autoplay=true&width=1280`}
               title={title}
               allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
               allowFullScreen
             />
           </div>
-          <a href={videoId.trim()} target="_blank" rel="noopener noreferrer" className="btn btn-or live-fb-btn">
+          <a href={lienFacebook(videoId)} target="_blank" rel="noopener noreferrer" className="btn btn-or live-fb-btn">
             Réagir et commenter sur Facebook
           </a>
         </div>
