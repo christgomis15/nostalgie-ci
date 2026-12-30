@@ -64,7 +64,7 @@ export default function MotDePasse() {
         <form onSubmit={submit} style={{ marginTop: 24 }}>
           {moi?.doitChanger && (
             <p style={{ background: 'rgba(212,168,67,0.12)', border: '1px solid rgba(212,168,67,0.4)', borderRadius: 8, padding: '12px 14px', fontSize: 13.5, lineHeight: 1.5, marginBottom: 20 }}>
-              Bienvenue ! Votre mot de passe est provisoire : choisissez le vôtre pour accéder au back-office.
+              Bienvenue {moi.nom} ! Votre mot de passe est provisoire : choisissez le vôtre pour accéder au back-office.
             </p>
           )}
           <div className="form-group">
@@ -85,7 +85,7 @@ export default function MotDePasse() {
             {loading ? 'Enregistrement...' : 'Changer mon mot de passe'}
           </button>
           {moi?.doitChanger && (
-            <button type="button" className="btn btn-outline" onClick={logout} style={{ width: '100%', marginTop: 10 }}>Se déconnecter</button>
+            <button type="button" className="btn btn-outline" onClick={logout} style={{ width: '100%', marginTop: 10 }}>Ce n’est pas vous ? Se connecter avec un autre compte</button>
           )}
         </form>
       )}
