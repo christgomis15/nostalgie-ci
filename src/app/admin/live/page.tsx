@@ -54,11 +54,22 @@ export default function AdminLive() {
     }
     setStatus('saving')
     try {
-      const res = await fetch('/api/admin/live', {
+      const envoi = () => fetch('/api/admin/live', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ isLive: actif, videoId, title, description }),
+        credentials: 'same-origin',
+        cache: 'no-store',
       })
+      // Une coupure réseau passagère (« Failed to fetch ») : on réessaie une fois
+      let res: Response
+      try { res = await envoi() } catch {
+        await new Promise(r => setTimeout(r, 1500))
+        try { res = await envoi() } catch {
+          throw new Error('Connexion au site impossible depuis ce navigateur. Rechargez la page (Ctrl+Maj+R) et réessayez, ou essayez depuis un autre navigateur / le téléphone.')
+        }
+      }
+      if (res.status === 401) throw new Error('Votre session a expiré : reconnectez-vous au back-office.')
       const data = await res.json()
       if (!res.ok || data?.success === false) throw new Error(data?.error || 'Erreur')
       setVideoIdInput(videoId)
