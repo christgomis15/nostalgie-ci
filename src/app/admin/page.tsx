@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
 const SECTIONS = [
+  { href: '/admin/visites', label: 'Visites du site', desc: 'Visiteurs, pages les plus vues, provenance (Facebook, Google, newsletter…) et appareils' },
   { href: '/admin/ecoutes', label: 'Écoutes du direct', desc: "Nombre d'auditeurs du direct sur le site : en ce moment, pic du jour, 30 derniers jours" },
   { href: '/admin/actus', label: 'Actus', desc: 'Ajouter ou retirer un article (Locale, Internationale, Events, Potins)' },
   { href: '/admin/podcasts', label: 'Podcasts & Replays', desc: 'Ajouter ou retirer un épisode' },

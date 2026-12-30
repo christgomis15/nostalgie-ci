@@ -4053,3 +4053,22 @@ html.noel .noel-footer {
 /* Live Facebook : lecteur pleine largeur + bouton commentaires */
 .live-fb { max-width: 960px; margin: 0 auto; }
 .live-fb-btn { display: inline-block; margin-top: 14px; }
+
+/* ===== Admin : visites du site ===== */
+.vi-graph { grid-template-columns: repeat(30, 1fr); }
+.vi-periodes { display: flex; gap: 8px; margin: 4px 0 18px; flex-wrap: wrap; }
+.vi-periode { background: var(--g2); border: 1px solid var(--g3); color: rgba(245,240,232,0.7); border-radius: 999px; padding: 8px 16px; font-size: 13px; cursor: pointer; font-family: inherit; }
+.vi-periode.on { background: var(--or); border-color: var(--or); color: #000; font-weight: 700; }
+.vi-grille { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; margin: 28px 0; }
+.vi-bloc { margin-bottom: 24px; }
+.vi-liste { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.vi-ligne { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; margin-bottom: 4px; }
+.vi-nom { color: var(--blanc); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vi-n { color: var(--or); font-weight: 700; white-space: nowrap; }
+.vi-n em { color: rgba(245,240,232,0.45); font-style: normal; font-weight: 400; }
+.vi-jauge { height: 6px; background: var(--g3); border-radius: 3px; overflow: hidden; }
+.vi-jauge span { display: block; height: 100%; background: var(--or); border-radius: 3px; }
+@media (max-width: 900px) {
+  .vi-grille { grid-template-columns: 1fr; }
+  .vi-graph .ec-barre-n { display: none; }
+}

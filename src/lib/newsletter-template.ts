@@ -162,6 +162,13 @@ function agendaRow(e: NewsletterEvenement, highlight: boolean) {
     </table>`
 }
 
+// Ajoute ?utm_source=newsletter aux liens vers le site : le compteur de
+// visites (/admin/visites) peut ainsi attribuer ces visites à la newsletter.
+function marquerLiens(html: string) {
+  return html.replace(/href="(https:\/\/(?:www\.)?nostalgie\.ci[^"#]*)"/g, (_, url: string) =>
+    url.includes("utm_source=") ? `href="${url}"` : `href="${url}${url.includes("?") ? "&amp;" : "?"}utm_source=newsletter"`)
+}
+
 export function buildNewsletterHtml(data: NewsletterData): string {
   const barColors = ['#D4A843', '#A07830', '#3A3A3A']
 
@@ -225,7 +232,7 @@ export function buildNewsletterHtml(data: NewsletterData): string {
             </td>
           </tr>` : ''
 
-  return `<!DOCTYPE html>
+  return marquerLiens(`<!DOCTYPE html>
 <html lang="fr" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
   <meta charset="UTF-8">
@@ -413,5 +420,5 @@ ${agendaBlock}
     </tr>
   </table>
 </body>
-</html>`
+</html>`)
 }
