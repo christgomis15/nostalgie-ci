@@ -17,6 +17,7 @@ function lienInvalide(v: string): string | null {
   if (/^rtmps?:/i.test(v)) return "Ceci est l'adresse du serveur de diffusion, pas le lien de la vidéo. Copiez le lien de la vidéo en direct publiée sur la page Facebook."
   if (/^FB-\d/i.test(v)) return "Ceci est la CLÉ DE DIFFUSION (secrète), pas le lien de la vidéo. Ne la partagez pas. Copiez le lien de la vidéo en direct publiée sur la page Facebook."
   if (/facebook\.com\/live\/producer/i.test(v)) return "Ceci est le lien du studio de diffusion (réservé aux administrateurs). Copiez le lien de la vidéo en direct publiée sur la page Facebook."
+  if (/facebook\.com\/share\/|fb\.watch\//i.test(v)) return "Ce lien court de partage (share/…) ne peut pas être affiché sur le site. Ouvrez-le dans le navigateur : il mène à la vidéo. Copiez alors l'adresse de la barre du navigateur (elle contient /videos/ suivi de chiffres) et collez-la ici."
   if (!/^https?:\/\//i.test(v) && !/^[a-zA-Z0-9_-]{11}$/.test(v)) return "Lien non reconnu. Collez le lien complet de la vidéo (https://…)."
   return null
 }
